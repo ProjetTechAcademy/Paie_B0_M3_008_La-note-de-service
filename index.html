@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B0_M3_008_La note de service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bleu-nuit: #0F172A;
+            --bleu-fonce: #1E293B;
+            --bleu-moyen: #334155;
+            --bleu-clair: #3b82f6;
+            --orange: #f97316;
+            --jaune: #eab308;
+            --rouge: #ef4444;
+            --vert: #22c55e;
+            --creme: #F3EFEA;
+            --ecru: #E2E8F0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bleu-nuit);
+            color: var(--ecru);
+        }
+        .infographic-card {
+            background-color: var(--bleu-fonce);
+            border: 1px solid var(--bleu-moyen);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .infographic-header {
+            cursor: pointer;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 1.5rem;
+        }
+        .infographic-header:hover {
+            background-color: var(--bleu-moyen);
+        }
+        .infographic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .infographic-content.open {
+           padding-bottom: 1.5rem;
+        }
+        .icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .icon.open {
+            transform: rotate(180deg);
+        }
+        .rule-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .rule-box {
+            background-color: var(--bleu-nuit);
+            padding: 1.25rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid;
+        }
+        .border-blue { border-color: var(--bleu-clair); }
+        .text-blue { color: var(--bleu-clair); }
+        .border-orange { border-color: var(--orange); }
+        .text-orange { color: var(--orange); }
+        .border-yellow { border-color: var(--jaune); }
+        .text-yellow { color: var(--jaune); }
+        .border-vert { border-color: var(--vert); }
+        .text-vert { color: var(--vert); }
+
+        .interactive-tab {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            background-color: var(--bleu-moyen);
+            color: #cbd5e1;
+            border: 1px solid var(--bleu-moyen);
+        }
+        .interactive-tab:hover {
+            background-color: #475569;
+        }
+        .interactive-tab.active {
+            color: white;
+            border-color: currentColor;
+        }
+        .tab-panel {
+            display: none;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .tab-panel.active {
+            display: block;
+        }
+        .quiz-question {
+            background-color: var(--bleu-nuit);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-options label {
+            display: block;
+            background-color: var(--bleu-fonce);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .quiz-options label:hover {
+            border-color: #475569;
+        }
+        .quiz-feedback {
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: none;
+        }
+        .feedback-correct { background-color: #22c55e20; color: #22c55e; display: block; }
+        .feedback-incorrect { background-color: #ef444420; color: #ef4444; display: block; }
+        
+        .action-button {
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        textarea.atelier-input {
+             width: 100%;
+             min-height: 150px;
+             background-color: var(--bleu-moyen);
+             border: 1px solid #475569;
+             border-radius: 0.5rem;
+             padding: 0.75rem;
+             color: var(--creme);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-white">Guide de Maîtrise : la Note de Service et les Écrits Internes</h1>
+            <p class="text-lg text-slate-400 mt-2">De l'information à l'action, rédigez des notes qui ont de l'impact.</p>
+        </header>
+
+        <div class="space-y-6">
+
+            <!-- Section 1: Fondamentaux -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🎯</div>
+                        <h2 class="text-xl font-semibold text-blue-400">Module 1 : Les Fondamentaux Stratégiques</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--bleu-clair); border-color: var(--bleu-clair);" onclick="showPanel(event, 'fonda-types')">Le bon type de note pour le bon objectif</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'fonda-legal')">Le Cadre Légal</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'fonda-quiz')">Quiz des Bases</button>
+                    </div>
+
+                    <div id="fonda-types" class="tab-panel active">
+                        <div class="rule-box border-blue">
+                            <h3 class="rule-title text-blue-300">Choisir le bon outil</h3>
+                            <p class="text-slate-300">Chaque note a un objectif précis. Utiliser le bon terme renforce la portée de votre message.</p>
+                            <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                                <li><strong>Note de Service :</strong> Pour donner un ordre, une directive <span class="font-bold">obligatoire</span>. Elle a une valeur juridique et doit être indiscutable. Ex: "Nouvelle procédure de demande de congés".</li>
+                                <li><strong>Note d'Information :</strong> Pour transmettre une information <span class="font-bold">non-contraignante</span>. Ex: "Organisation du repas de Noël".</li>
+                                <li><strong>Note d'Instruction / Consigne :</strong> Pour préciser une <span class="font-bold">marche à suivre technique</span> ou une règle de sécurité. Ex: "Consignes d'utilisation du nouveau photocopieur".</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div id="fonda-legal" class="tab-panel">
+                        <p class="text-slate-300">Une note de service n'est pas un simple mémo. Elle peut avoir une réelle portée juridique.</p>
+                        <div class="rule-box border-blue">
+                            <h3 class="rule-title text-blue-300">Valeur Juridique et Règlement Intérieur</h3>
+                            <p class="text-slate-300">Selon l'article L1321-5 du Code du travail, une note de service qui instaure des obligations générales et permanentes (en matière de discipline, hygiène, sécurité) est considérée comme une <span class="font-bold">adjonction au règlement intérieur</span>.</p>
+                             <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                                <li>Elle doit respecter la loi et la convention collective.</li>
+                                <li>Elle s'impose à tous les salariés concernés.</li>
+                                <li>Le non-respect d'une note de service peut entraîner une <span class="font-bold">sanction disciplinaire</span>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="fonda-quiz" class="tab-panel">
+                         <div class="quiz-question">
+                            <p>1. Vous souhaitez informer les salariés de l'arrivée d'un nouveau distributeur de café. Vous rédigez :</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-fonda" value="a"> Une note de service.</label>
+                                <label><input type="radio" name="q1-fonda" value="b"> Une note d'information.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-blue-500 hover:bg-blue-400" onclick="checkQuiz(this, [{'name': 'q1-fonda', 'answer': 'b'}])">Vérifier</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Rédaction -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">✍️</div>
+                        <h2 class="text-xl font-semibold text-orange-400">Module 2 : L'Art de la Rédaction Efficace</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                     <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--orange); border-color: var(--orange);" onclick="showPanel(event, 'redac-structure')">Anatomie d'une note parfaite</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'redac-style')">Le Style et le Ton Juste</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'redac-atelier')">Atelier de Rédaction</button>
+                    </div>
+                    
+                    <div id="redac-structure" class="tab-panel active">
+                        <div class="rule-box border-orange">
+                            <h3 class="rule-title text-orange-300">La Structure Incontournable</h3>
+                            <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                               <li><strong>L'en-tête :</strong> Clair et complet (Émetteur, Destinataire(s), Date, Objet précis, N° de note). Le lecteur doit savoir en 3 secondes qui parle, à qui, et de quoi.</li>
+                               <li><strong>L'Objet :</strong> C'est le titre de votre note. Il doit être explicite. Ex: "Nouvelle procédure de remboursement des frais de déplacement" est mieux que "Infos frais".</li>
+                               <li><strong>Le Corps (Plan en 3 temps) :</strong>
+                                    <ul class="list-['-_'] list-inside ml-4">
+                                        <li><span class="font-bold">Introduction :</span> Le constat, le "pourquoi" de la note. ("Afin d'optimiser...", "Suite aux observations concernant...").</li>
+                                        <li><span class="font-bold">Développement :</span> L'instruction, la décision, l'information claire. ("À compter du...", "Il est demandé de...").</li>
+                                        <li><span class="font-bold">Conclusion (optionnelle) :</span> Rappelle l'échéance ou ouvre vers une action future. ("Cette mesure prend effet le...", "Une formation sera organisée...").</li>
+                                    </ul>
+                               </li>
+                               <li><strong>Le Bloc Signature :</strong> Indispensable pour l'officialisation (Nom, Fonction, Signature).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="redac-style" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Adopter une posture de manager</h3>
+                        <p class="text-slate-400 text-sm">Votre style de rédaction reflète votre autorité et votre respect pour les collaborateurs.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div class="rule-box border-vert p-4">
+                                <h4 class="font-bold text-vert-400">✅ À FAIRE</h4>
+                                <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                    <li>Utiliser la forme active : "Nous vous demandons de..."</li>
+                                    <li>Être précis et factuel : "avant le 15 du mois"</li>
+                                    <li>Ton ferme mais courtois : "Merci de bien vouloir..."</li>
+                                    <li>Utiliser la forme impersonnelle pour les ordres : "Il est demandé de..."</li>
+                                </ul>
+                            </div>
+                            <div class="rule-box border-red p-4">
+                                <h4 class="font-bold text-red-400">❌ À ÉVITER</h4>
+                                <ul class="list-disc list-inside text-sm mt-2 space-y-1">
+                                    <li>La forme passive : "Les courriers sont à déposer..."</li>
+                                    <li>Le flou : "le plus vite possible"</li>
+                                    <li>Le ton autoritaire : "Il est formellement interdit de..."</li>
+                                    <li>L'impératif direct : "Respectez les horaires !"</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                     <div id="redac-atelier" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Atelier : Transformer le désordre en ordre</h3>
+                        <p class="text-slate-400 text-sm">Votre direction vous demande de mettre de l'ordre dans l'utilisation des places de parking. Rédigez le corps d'une note de service pour clarifier les règles.</p>
+                        <textarea id="atelier-redac" class="atelier-input mt-4" placeholder="Rédigez ici le corps de votre note de service..."></textarea>
+                        <button class="action-button mt-4 bg-orange-500 hover:bg-orange-400" onclick="checkRedacAtelier()">Voir un exemple de correction</button>
+                        <div id="redac-feedback" class="quiz-feedback mt-2"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Quiz Final -->
+            <div class="infographic-card">
+                 <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🏆</div>
+                        <h2 class="text-xl font-semibold text-yellow-400">Quiz Final de Maîtrise</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                 <div class="infographic-content open" style="max-height: fit-content;">
+                    <p class="text-slate-300 pt-4">Vous avez les clés pour rédiger des notes professionnelles. Validez vos compétences !</p>
+                    <div class="tab-panel active">
+                        <div class="quiz-question">
+                            <p>1. Une note de service peut-elle être contestée par un salarié ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-final" value="a"> Non, elle a valeur d'ordre et doit être appliquée.</label>
+                                <label><input type="radio" name="q1-final" value="b"> Oui, s'il estime qu'elle est contraire à la loi, à sa convention collective ou à son contrat de travail.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>2. Quelle est la meilleure formulation pour une directive dans une note de service ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-final" value="a"> "Vous devez impérativement soumettre vos rapports."</label>
+                                <label><input type="radio" name="q2-final" value="b"> "Il est demandé de soumettre les rapports hebdomadaires chaque vendredi avant 17h."</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>3. Pour diffuser une nouvelle procédure obligatoire, quel sens de communication est utilisé ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-final" value="a"> Ascendant (salarié vers hiérarchie)</label>
+                                <label><input type="radio" name="q3-final" value="b"> Descendant (hiérarchie vers salariés)</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>4. Une note d'information est diffusée par e-mail. Un salarié peut-il être sanctionné s'il ne la respecte pas ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4-final" value="a"> Oui, car c'est un document officiel.</label>
+                                <label><input type="radio" name="q4-final" value="b"> Non, car par définition, une note d'information n'a pas de caractère obligatoire.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>5. L'élément qui officialise définitivement une note est :</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q5-final" value="a"> L'objet bien formulé.</label>
+                                <label><input type="radio" name="q5-final" value="b"> La signature de l'émetteur avec sa fonction.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-yellow-600 hover:bg-yellow-500 mt-4" onclick="checkQuiz(this, [{'name': 'q1-final', 'answer': 'b'}, {'name': 'q2-final', 'answer': 'b'}, {'name': 'q3-final', 'answer': 'b'}, {'name': 'q4-final', 'answer': 'b'}, {'name': 'q5-final', 'answer': 'b'}])">Valider mes Compétences</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center mt-16">
+            <p class="text-slate-400">Mathilde Martine PAISLEY - 🔥Énervyx🔥</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('.icon');
+            const isOpen = content.style.maxHeight;
+            document.querySelectorAll('.infographic-content').forEach(item => {
+                if (item !== content) {
+                    item.style.maxHeight = null;
+                    item.classList.remove('open');
+                    item.previousElementSibling.querySelector('.icon').classList.remove('open');
+                }
+            });
+            if (!isOpen || content.style.maxHeight === '0px') {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add('open');
+                icon.classList.add('open');
+            } else {
+                content.style.maxHeight = null;
+                content.classList.remove('open');
+                icon.classList.remove('open');
+            }
+        }
+
+        function showPanel(event, panelId) {
+            const button = event.currentTarget;
+            const cardContent = button.closest('.infographic-content');
+            cardContent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            cardContent.querySelectorAll('.interactive-tab').forEach(b => {
+                b.classList.remove('active');
+                b.style.backgroundColor = 'var(--bleu-moyen)';
+                b.style.borderColor = 'var(--bleu-moyen)';
+            });
+            document.getElementById(panelId).classList.add('active');
+            button.classList.add('active');
+            const activeColor = {
+                'fonda': 'var(--bleu-clair)', 'redac': 'var(--orange)'
+            }[panelId.split('-')[0]];
+            button.style.backgroundColor = activeColor;
+            button.style.borderColor = activeColor;
+
+            const content = button.closest('.infographic-content');
+            if(content.style.maxHeight) {
+                 content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+        
+        function checkRedacAtelier() {
+            const feedback = document.getElementById('redac-feedback');
+            feedback.innerHTML = `<strong>Exemple de correction :</strong><br>
+            Afin de garantir un accès équitable et organisé au parking, il a été décidé de mettre en place les règles suivantes.<br><br>
+            À compter du 1er octobre, il est demandé à l'ensemble du personnel de stationner uniquement sur les places non marquées. Les places marquées "VISITEUR" doivent impérativement rester libres pour nos clients et partenaires.<br><br>
+            Nous comptons sur votre coopération pour le respect de ces consignes.`;
+            feedback.className = 'quiz-feedback feedback-correct';
+        }
+
+        function checkQuiz(button, questions) {
+            questions.forEach(q => {
+                const radios = document.getElementsByName(q.name);
+                const feedbackDiv = radios[0].closest('.quiz-question').querySelector('.quiz-feedback');
+                let selectedValue = null;
+                for (const radio of radios) {
+                    if (radio.checked) { selectedValue = radio.value; break; }
+                }
+                
+                if (!selectedValue) {
+                     feedbackDiv.textContent = 'Veuillez sélectionner une réponse.';
+                     feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                     return;
+                }
+
+                if (selectedValue === q.answer) {
+                    feedbackDiv.textContent = 'Correct ! ✨ Excellente analyse.';
+                    feedbackDiv.className = 'quiz-feedback feedback-correct';
+                } else {
+                    feedbackDiv.textContent = 'Incorrect. C\'est un point clé, revoyez le module pour bien le maîtriser.';
+                    feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
